@@ -1,65 +1,122 @@
-import Image from "next/image";
+'use client';
+
+import { useEffect } from 'react';
+import Nav          from '@/components/Nav';
+import HeroSection  from '@/components/HeroSection';
+import ProductReveal from '@/components/ProductReveal';
+import TerrainSection from '@/components/TerrainSection';
+import MowackSection from '@/components/MowackSection';
+import MissionControl from '@/components/MissionControl';
+import UseCases      from '@/components/UseCases';
+import ImpactSection from '@/components/ImpactSection';
+import FinalCTA      from '@/components/FinalCTA';
+
+// ─── Product data ────────────────────────────────────────────
+
+const liteImages = [
+  { src: '/lite-front.png', alt: 'Mowack Lite front view', view: 'Front View' },
+  { src: '/lite-side.png',  alt: 'Mowack Lite side view',  view: 'Side Profile' },
+  { src: '/lite-top.png',   alt: 'Mowack Lite top view',   view: 'Aerial View' },
+  { src: '/lite-rear.png',  alt: 'Mowack Lite rear view',  view: 'Rear Engineering' },
+];
+
+const proImages = [
+  { src: '/pro-front.png', alt: 'Mowack Lite Pro front view', view: 'Front View' },
+  { src: '/pro-side.png',  alt: 'Mowack Lite Pro side view',  view: 'Side Profile' },
+  { src: '/pro-top.png',   alt: 'Mowack Lite Pro top view',   view: 'Aerial View' },
+  { src: '/pro-rear.png',  alt: 'Mowack Lite Pro rear view',  view: 'Rear Engineering' },
+];
+
+const liteStats = [
+  { value: '1.2', unit: 'm', label: 'Min. Row Width' },
+  { value: '38',  unit: '°', label: 'Max Slope' },
+  { value: '6',   unit: 'hr', label: 'Runtime' },
+];
+
+const proStats = [
+  { value: '15',  unit: 'hp', label: 'Engine Output' },
+  { value: '42',  unit: '°', label: 'Max Slope' },
+  { value: '8',   unit: 'hr', label: 'Field Runtime' },
+];
+
+const liteCaps = [
+  'Compact 1.2m operating width for tight vineyard rows',
+  'Autonomous boundary learning and path replay',
+  'IP67 LiDAR and camera sensor suite',
+  'Weed detection and selective treatment mode',
+  'Sub-200ms remote teleoperation over LTE',
+];
+
+const proCaps = [
+  'Dense brush and multi-stem vegetation clearing',
+  'Slope-stable tracked chassis with active compensation',
+  'IP67-rated all-weather sensor array',
+  'Modular cutting head for blade or flail operation',
+  'Autonomous mission replay and boundary learning',
+];
+
+// ─── Page ────────────────────────────────────────────────────
 
 export default function Home() {
+  // Smooth scroll with Lenis
+  useEffect(() => {
+    const init = async () => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      const [{ default: Lenis }, { gsap }, { ScrollTrigger }] = await Promise.all([
+        import('lenis'),
+        import('gsap'),
+        import('gsap/ScrollTrigger'),
+      ]);
+      gsap.registerPlugin(ScrollTrigger);
+
+      const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    };
+    init();
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main>
+      <Nav />
+      <HeroSection />
+
+      <ProductReveal />
+
+      <TerrainSection />
+
+      <MowackSection
+        id="mowack-lite"
+        variant="lite"
+        label="Mowack Lite · Precision Autonomy"
+        name="Mowack Lite"
+        tagline="Compact. Agile. Precision-first."
+        description="The Mowack Lite is engineered for tight operating environments where conventional machinery simply cannot fit. It navigates vine rows, orchard corridors, and steep headlands with millimetre-level GPS precision."
+        stats={liteStats}
+        capabilities={liteCaps}
+        images={liteImages}
+      />
+
+      <MowackSection
+        id="mowack-pro"
+        variant="pro"
+        label="Mowack Lite Pro · Heavy Clearance"
+        name="Mowack Lite Pro"
+        tagline="Bold. Powerful. Built for any condition."
+        description="The Mowack Lite Pro is Neuralzome's flagship machine. Engineered for heavy brush, steep grades, and extended field operations, it delivers sustained performance where no other autonomous machine has operated before."
+        stats={proStats}
+        capabilities={proCaps}
+        images={proImages}
+      />
+
+      <MissionControl />
+      <UseCases />
+      <ImpactSection />
+      <FinalCTA />
+    </main>
   );
 }

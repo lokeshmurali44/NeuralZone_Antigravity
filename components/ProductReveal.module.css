@@ -1,0 +1,153 @@
+.section {
+  position: relative;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 60px;
+  padding-bottom: 48px;
+}
+
+.title {
+  max-width: 16ch;
+}
+
+/* Stage */
+.stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  overflow: hidden;
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  will-change: opacity, transform;
+}
+
+.img {
+  max-height: 55vh;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 60px rgba(0,0,0,0.7));
+}
+
+/* Callouts */
+.callout {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: calloutIn 0.4s ease both;
+}
+
+.calloutDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.calloutLine {
+  width: 40px;
+  height: 1px;
+  background: var(--border-mid);
+}
+
+.calloutText {
+  white-space: nowrap;
+}
+
+/* Callout positioning */
+.topleft    { top: 15%; left: 8%; flex-direction: row; }
+.topright   { top: 15%; right: 8%; flex-direction: row-reverse; }
+.bottomleft { bottom: 15%; left: 8%; flex-direction: row; }
+.bottomright{ bottom: 15%; right: 8%; flex-direction: row-reverse; }
+
+@keyframes calloutIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* View label */
+.viewLabel {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.viewDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Progress */
+.progressTrack {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Frame indicators */
+.indicators {
+  position: absolute;
+  bottom: 20px;
+  right: 40px;
+  display: flex;
+  gap: 6px;
+}
+
+.indicator {
+  width: 20px;
+  height: 1px;
+  background: var(--border-mid);
+}
+
+@media (max-width: 768px) {
+  .header { padding-top: 40px; padding-bottom: 32px; }
+  .img { max-height: 44vh; }
+  .callout { display: none; }
+  .indicators { right: 24px; }
+}

@@ -1,0 +1,239 @@
+.section {
+  padding: var(--section-pad) 0;
+  background: var(--bg-inset);
+  border-top: 1px solid var(--border);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+}
+
+.headline { max-width: 14ch; }
+.sub { max-width: 46ch; }
+
+/* Features */
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px;
+  background: var(--bg-surface);
+  transition: background 0.2s;
+}
+.feature:hover { background: var(--bg-elevated); }
+
+.fTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.fBody {
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+/* Dashboard */
+.dash {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  /* opacity animated by GSAP */
+}
+
+/* Top bar */
+.dashBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dashDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.dashLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  flex: 1;
+}
+
+.dashLive {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  padding: 4px 10px;
+  border: 1px solid rgba(200, 169, 106, 0.3);
+  border-radius: 100px;
+}
+
+.liveIndicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* Dashboard content */
+.dashContent {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+}
+
+/* Map panel */
+.mapPanel {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+.mapSvg {
+  width: 100%;
+  flex: 1;
+  min-height: 240px;
+  padding: 16px;
+}
+
+.mapStats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.mapStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.mapVal {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.mapLab {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mapStatDiv {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  margin: 0 20px;
+}
+
+/* Telemetry */
+.telemetry {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  gap: 16px;
+}
+
+.telRow {
+  display: grid;
+  grid-template-columns: 1fr 120px 60px;
+  align-items: center;
+  gap: 12px;
+}
+
+.telLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.telStatus {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.telOk   { background: #6BC48A; }
+.telWarn { background: #E88B4A; }
+
+.telKey {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.telBar {
+  height: 2px;
+  background: var(--bg-elevated);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.telBarFill {
+  height: 100%;
+  background: rgba(200, 169, 106, 0.6);
+  border-radius: 1px;
+}
+
+.telVal {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .dashContent { grid-template-columns: 1fr; }
+  .mapPanel { border-right: none; border-bottom: 1px solid var(--border); }
+}
+
+@media (max-width: 640px) {
+  .features { grid-template-columns: 1fr; }
+  .telRow { grid-template-columns: 1fr auto; }
+  .telBar { display: none; }
+}

@@ -1,0 +1,227 @@
+.section {
+  position: relative;
+  padding: var(--section-py) 0;
+  overflow: hidden;
+}
+
+.pro {
+  background: linear-gradient(160deg, #0a0b0f 0%, #0d0e12 50%, #0a0b0f 100%);
+}
+
+.lite {
+  background: linear-gradient(160deg, #0a0808 0%, #0e0d14 50%, #0a0808 100%);
+}
+
+/* Accent bleed */
+.bgAccent {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+}
+
+.pro .bgAccent {
+  background: radial-gradient(ellipse 50% 40% at 80% 50%, rgba(57, 255, 126, 0.05) 0%, transparent 60%);
+}
+
+.lite .bgAccent {
+  background: radial-gradient(ellipse 50% 40% at 20% 50%, rgba(168, 85, 247, 0.06) 0%, transparent 60%);
+}
+
+/* Layout */
+.container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Image column */
+.imageCol {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imageRight {
+  order: 2;
+}
+
+.imageWrap {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+}
+
+.imgGlow {
+  position: absolute;
+  inset: -60px;
+  pointer-events: none;
+}
+
+.pro .imgGlow {
+  background: radial-gradient(ellipse 55% 55% at 50% 50%, rgba(57,255,126,0.1) 0%, transparent 70%);
+}
+
+.lite .imgGlow {
+  background: radial-gradient(ellipse 55% 55% at 50% 50%, rgba(168,85,247,0.1) 0%, transparent 70%);
+}
+
+.mainImg {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 32px 80px rgba(0,0,0,0.7));
+}
+
+.sideThumb {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.thumbImg {
+  width: 160px;
+  height: auto;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.thumbLabel {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Info column */
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.name {
+  color: var(--text-primary);
+}
+
+.tagline {
+  color: var(--accent);
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 500;
+  font-family: var(--font-body);
+}
+
+.lite .tagline {
+  color: #c084fc;
+}
+
+.desc {
+  color: var(--text-secondary);
+  max-width: 440px;
+}
+
+/* Stats */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.statCard {
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.statCard:hover {
+  transform: translateY(-3px);
+}
+
+.pro .statCard:hover { border-color: rgba(57,255,126,0.25); }
+.lite .statCard:hover { border-color: rgba(192,132,252,0.25); }
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+
+.statUnit {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0;
+}
+
+.statLabel {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Caps */
+.caps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+}
+
+.capCheck { flex-shrink: 0; }
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .container { grid-template-columns: 1fr; gap: 48px; }
+  .imageRight { order: 0; }
+  .imageWrap { max-width: 440px; margin: 0 auto; }
+  .sideThumb { display: none; }
+  .statsGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .statsGrid { grid-template-columns: 1fr 1fr; }
+  .statValue { font-size: 28px; }
+}

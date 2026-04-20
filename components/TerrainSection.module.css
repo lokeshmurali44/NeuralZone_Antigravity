@@ -1,0 +1,108 @@
+.section {
+  padding: var(--section-pad) 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+}
+
+.headline {
+  max-width: 14ch;
+}
+
+.sub {
+  max-width: 44ch;
+}
+
+/* Problem rows */
+.rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 56px 1fr 2fr;
+  gap: 24px;
+  align-items: start;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--border);
+  opacity: 0; /* GSAP animated */
+  transition: background 0.2s ease;
+}
+.row:hover {
+  background: rgba(242, 237, 230, 0.02);
+  margin: 0 -20px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.num {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  padding-top: 4px;
+}
+
+.rowTitle {
+  color: var(--text-primary);
+}
+
+.rowBody {
+  max-width: 44ch;
+}
+
+/* Statement */
+.statement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+  padding: 20px 0 0;
+}
+
+.stDivider {
+  width: 1px;
+  height: 60px;
+  background: var(--border-mid);
+}
+
+.stText {
+  max-width: 24ch;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .row {
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: auto auto;
+  }
+  .rowBody {
+    grid-column: 2;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .num { display: none; }
+}

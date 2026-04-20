@@ -1,0 +1,141 @@
+/* ─── CTA Section ─────────────────────────────────────────── */
+.cta {
+  padding: 160px 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.ctaInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.ctaHeadline {
+  max-width: 12ch;
+}
+
+.ctaSub {
+  max-width: 44ch;
+}
+
+.ctaActions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.bigBtn {
+  padding: 16px 32px;
+  font-size: 15px;
+}
+
+/* ─── Footer ──────────────────────────────────────────────── */
+.footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+}
+
+.footerInner {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, auto);
+  gap: 64px;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 260px;
+}
+
+.brandLogo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brandTagline {
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+/* Link columns */
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.colHead {
+  color: var(--text-dim);
+}
+
+.colLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+}
+
+.colLink {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+.colLink:hover { color: var(--text-primary); }
+
+/* Bottom bar */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.copy {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.barLinks {
+  display: flex;
+  gap: 24px;
+}
+
+.barLink {
+  font-size: 12px;
+  color: var(--text-dim);
+  transition: color 0.2s;
+}
+.barLink:hover { color: var(--text-secondary); }
+
+/* Responsive */
+@media (max-width: 860px) {
+  .footerInner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 540px) {
+  .footerInner { grid-template-columns: 1fr; }
+  .ctaHeadline { max-width: none; }
+  .bar { flex-direction: column; gap: 12px; text-align: center; }
+}
